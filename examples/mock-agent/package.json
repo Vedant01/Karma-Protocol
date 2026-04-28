@@ -1,0 +1,9 @@
+{
+  "name": "@karma-protocol/mock-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Example OpenAI-compatible mock agent for local KARMA demos",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}

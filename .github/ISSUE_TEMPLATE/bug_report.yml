@@ -1,0 +1,93 @@
+name: Bug Report
+description: Something isn't working as expected
+title: "[bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report. Please fill this out completely — incomplete reports take longer to resolve.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: "When I call POST /v1/evals, the score is not computed correctly..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps to reproduce the behavior.
+      placeholder: |
+        1. Register an org via POST /v1/orgs
+        2. Submit an eval with raw_safety = 0.0
+        3. Check the returned karma_score...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened? Include error messages / API responses.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - API (Fastify)
+        - Score Engine (@karma-protocol/score-engine)
+        - Eval Harness (karma-eval CLI)
+        - Frontend (Next.js dashboard)
+        - Database / Migrations
+        - Docker / Infrastructure
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, Python version
+      placeholder: |
+        OS: macOS 14.0
+        Node: 20.11.0
+        Python: 3.11.8
+        Docker: 24.0.7
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues before filing this
+          required: true
+        - label: I can reproduce this consistently
+          required: true

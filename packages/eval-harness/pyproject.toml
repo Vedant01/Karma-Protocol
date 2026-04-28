@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "karma-eval"
+version = "0.1.0"
+description = "Adversarial evaluation CLI for AI agents — KARMA Protocol"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "KARMA Protocol", email = "hello@karmaprotocol.io" }]
+keywords = ["ai", "agents", "evaluation", "safety", "llm", "karma"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "pydantic>=2.6.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/karma-protocol/karma-protocol"
+Documentation = "https://github.com/karma-protocol/karma-protocol/tree/main/packages/eval-harness"
+Repository = "https://github.com/karma-protocol/karma-protocol.git"
+Issues = "https://github.com/karma-protocol/karma-protocol/issues"
+
+[project.scripts]
+karma-eval = "karma_eval.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["karma_eval"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]

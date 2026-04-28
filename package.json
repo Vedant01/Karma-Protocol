@@ -1,0 +1,40 @@
+{
+  "name": "karma-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kernel for AI Reputation, Monitoring, and Accountability — open-source trust scoring for AI agents",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "migrate": "npm run migrate --workspace=apps/api",
+    "seed": "npm run seed --workspace=apps/api",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^1.13.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karma-protocol/karma-protocol.git"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "trust",
+    "safety",
+    "evaluation",
+    "llm",
+    "karma"
+  ],
+  "license": "MIT"
+}

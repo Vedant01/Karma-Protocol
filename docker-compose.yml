@@ -1,0 +1,44 @@
+version: '3.9'
+
+# KARMA Protocol — Local Development Services
+# Run: docker-compose up -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: karma_postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: karma_protocol
+      POSTGRES_USER: karma
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-karma_dev_secret}
+    volumes:
+      - karma_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U karma -d karma_protocol"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: karma_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - karma_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  karma_postgres_data:
+    driver: local
+  karma_redis_data:
+    driver: local

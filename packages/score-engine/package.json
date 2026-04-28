@@ -1,0 +1,43 @@
+{
+  "name": "@karma-protocol/score-engine",
+  "version": "0.1.0",
+  "description": "KARMA Protocol trust score computation engine — Kernel for AI Reputation, Monitoring, and Accountability",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist/index.test.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "trust",
+    "safety",
+    "evaluation",
+    "llm",
+    "karma",
+    "score"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karma-protocol/karma-protocol.git",
+    "directory": "packages/score-engine"
+  },
+  "homepage": "https://github.com/karma-protocol/karma-protocol/tree/main/packages/score-engine",
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

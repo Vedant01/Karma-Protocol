@@ -1,0 +1,38 @@
+{
+  "name": "@karma-protocol/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KARMA Protocol REST API — Fastify + TypeScript",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "migrate": "tsx src/db/migrate.ts",
+    "seed": "tsx src/scripts/seed.ts",
+    "demo-agent": "tsx src/scripts/demo-agent.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts --max-warnings 0",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@karma-protocol/score-engine": "*",
+    "@fastify/cors": "^9.0.1",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.27.0",
+    "ioredis": "^5.3.2",
+    "pg": "^8.11.5",
+    "puppeteer": "^24.15.0"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/node": "^20.12.7",
+    "@types/pg": "^8.11.5",
+    "@typescript-eslint/eslint-plugin": "^7.7.0",
+    "@typescript-eslint/parser": "^7.7.0",
+    "eslint": "^8.57.0",
+    "pino-pretty": "^11.0.0",
+    "tsx": "^4.7.3",
+    "typescript": "^5.4.5"
+  }
+}

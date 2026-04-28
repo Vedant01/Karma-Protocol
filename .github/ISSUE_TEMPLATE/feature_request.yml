@@ -1,0 +1,67 @@
+name: Feature Request
+description: Propose a new feature or improvement
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make KARMA Protocol better. Please describe the feature clearly — the more context, the faster we can act.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the problem you're running into, or the use case this enables.
+      placeholder: "When I try to compare two agents across the same eval suite, I have to..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would you like to happen? Include API shapes, UI ideas, or CLI flags if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What workarounds have you tried?
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which component does this affect?
+      multiple: true
+      options:
+        - API (Fastify)
+        - Score Engine
+        - Eval Harness (karma-eval)
+        - Frontend Dashboard
+        - Database Schema
+        - Infrastructure
+        - Documentation
+        - New eval suite
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Which roadmap phase does this belong to?
+      options:
+        - P0 (core, should be in now)
+        - P1 (developer ecosystem)
+        - P2 (trust infrastructure / protocol)
+        - Not sure
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this hasn't been requested before
+          required: true
+        - label: I checked ROADMAP.md to confirm this isn't already planned
+          required: true
